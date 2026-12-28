@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --color-title: #292530;
+  --color-body: #6f7280;
+  --color-surface: #f5f5f5;
+  --color-line: #dee0e4;
+
+  --color-primary-50: #f7f1fb;
+  --color-primary-100: #ede2f7;
+  --color-primary-200: #d7bfe8;
+  --color-primary-300: #c5a3dd;
+  --color-primary-400: #b388d1;
+  --color-primary-500: #996dbb;
+  --color-primary-600: #8054a1;
+  --color-primary-700: #70458d;
+  --color-primary-800: #54366c;
+  --color-primary-900: #362344;
+
+  --color-secondary-50: #f3f9fd;
+  --color-secondary-100: #eaf6fd;
+  --color-secondary-200: #d7eaf7;
+  --color-secondary-600: #4095c1;
+  --color-secondary-700: #2d759c;
+
+  --radius-card: 12px;
+  --radius-panel: 16px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 104px;
+  }
+  body {
+    @apply bg-white font-sans text-base text-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-medium text-title text-balance;
+  }
+  a,
+  button,
+  summary {
+    @apply outline-offset-4 outline-primary-700 focus-visible:outline-2;
+  }
+  button,
+  summary {
+    @apply cursor-pointer;
+  }
+  dialog {
+    @apply m-auto;
+  }
+}
+
+/* Escala tipográfica de Figma: el valor máximo es el de escritorio. */
+@utility type-display {
+  font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.5rem);
+  line-height: 1.11;
+  letter-spacing: -0.028em;
+  @media (width >= 64rem) {
+    text-wrap: wrap;
+  }
+}
+@utility type-h1 {
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  line-height: 1.125;
+  letter-spacing: -0.03em;
+}
+@utility type-h2 {
+  font-size: clamp(1.875rem, 1.35rem + 2.2vw, 3rem);
+  line-height: 1.167;
+  letter-spacing: -0.03em;
+}
+@utility type-h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.222;
+  letter-spacing: -0.028em;
+}
+@utility type-h4 {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1.286;
+  letter-spacing: -0.018em;
+}
+@utility type-h5 {
+  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
+  line-height: 1.333;
+  letter-spacing: -0.02em;
+}
+@utility type-h6 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

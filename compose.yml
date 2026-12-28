@@ -1,0 +1,37 @@
+# Servidor (VPS). Usa la imagen que publica GitHub Actions.
+services:
+  web:
+    image: ghcr.io/steavenrocha/creare-web:${IMAGE_TAG:-latest}
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    # Solo accesible desde el propio servidor: el proxy (Caddy, Nginx…) atiende a internet.
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  # Proxy con HTTPS automático. Úsalo solo si el servidor no tiene otro:
+  # docker compose --profile proxy up -d
+  proxy:
+    image: caddy:2-alpine
+    profiles: [proxy]
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

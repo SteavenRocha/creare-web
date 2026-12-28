@@ -1,0 +1,167 @@
+"use client";
+
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import type { Img } from "@/content/types";
+import { Button, cx, Photo } from "./ui";
+
+type AreaLink = { href: string; name: string; text: string; image: Img };
+
+const pill = "flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-title hover:bg-surface";
+
+export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointmentUrl: string }) {
+  const path = usePathname();
+  const [openOn, setOpenOn] = useState<{ menu: "areas" | "mobile"; path: string } | null>(null);
+  // El menú se cierra solo al cambiar de página.
+  const open = openOn?.path === path ? openOn.menu : null;
+  const setOpen = (menu: "areas" | "mobile" | null) => setOpenOn(menu && { menu, path });
+
+  const [current, setCurrent] = useState(0);
+  const areasButton = useRef<HTMLButtonElement>(null);
+  const mobileButton = useRef<HTMLButtonElement>(null);
+  const area = areas[current];
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpenOn(null);
+      (open === "areas" ? areasButton : mobileButton).current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    if (open === "mobile") document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const links = [
+    { href: "/", name: "Inicio" },
+    { href: "/nosotros", name: "Nosotros" },
+    { href: "/nosotros#equipo", name: "Médicos" },
+    { href: "/#contacto", name: "Contacto" },
+  ];
+  const item = ({ href, name }: { href: string; name: string }) => (
+    <Link
+      key={name}
+      href={href}
+      onClick={() => setOpen(null)}
+      aria-current={path === href ? "page" : undefined}
+      className={cx(pill, path === href && "bg-surface")}
+    >
+      {name}
+    </Link>
+  );
+
+  return (
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
+      {open && (
+        <div className="fixed inset-0 h-dvh bg-[#302932]/25 backdrop-blur-sm" onClick={() => setOpen(null)} aria-hidden />
+      )}
+      <div className="relative mx-auto flex h-[72px] max-w-[1248px] items-center justify-between px-5 sm:px-6 lg:h-[88px]">
+        <Link href="/" aria-label="CREARE, ir al inicio" onClick={() => setOpen(null)}>
+          <Image src="/images/logo.webp" alt="" width={180} height={45} preload className="h-auto w-32 lg:w-[180px]" />
+        </Link>
+
+        <nav
+          aria-label="Principal"
+          className="absolute left-1/2 hidden -translate-x-1/2 rounded-full border border-surface bg-white p-1 lg:flex"
+          onMouseLeave={() => open === "areas" && setOpen(null)}
+        >
+          {links.slice(0, 2).map(item)}
+          <button
+            ref={areasButton}
+            type="button"
+            aria-expanded={open === "areas"}
+            aria-controls="menu-areas"
+            onMouseEnter={() => setOpen("areas")}
+            onClick={(event) => setOpen(open === "areas" && event.detail === 0 ? null : "areas")}
+            className={cx(pill, (open === "areas" || path.startsWith("/servicios")) && "bg-surface")}
+          >
+            Servicios
+            <ChevronDown size={16} aria-hidden className={cx("transition-transform", open === "areas" && "rotate-180")} />
+          </button>
+          {links.slice(2).map(item)}
+
+          <div id="menu-areas" hidden={open !== "areas"} className="absolute top-full left-1/2 w-[672px] -translate-x-1/2 pt-2">
+            <div className="flex gap-6 rounded-card bg-white p-6 shadow-xl">
+              <div className="flex-1">
+                <p className="px-4 pt-3 pb-5 text-sm">Áreas de atención</p>
+                <ul>
+                  {areas.map((entry, index) => (
+                    <li key={entry.href}>
+                      <Link
+                        href={entry.href}
+                        onClick={() => setOpen(null)}
+                        onMouseEnter={() => setCurrent(index)}
+                        onFocus={() => setCurrent(index)}
+                        className={cx(
+                          "flex h-14 items-center justify-between rounded-lg px-4 text-sm font-medium text-title",
+                          index === current && "bg-surface",
+                        )}
+                      >
+                        {entry.name}
+                        {index === current && <ArrowRight size={16} aria-hidden />}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="w-[360px]">
+                <div className="relative h-[280px] overflow-hidden rounded-card bg-surface">
+                  <Photo image={area.image} sizes="360px" />
+                </div>
+                <p className="mt-6 font-display text-xl font-medium text-title">{area.name}</p>
+                <p className="mt-2 min-h-[72px]">{area.text}</p>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <Button href={appointmentUrl} small className="max-lg:hidden">
+          Solicitar cita
+        </Button>
+
+        <button
+          ref={mobileButton}
+          type="button"
+          aria-expanded={open === "mobile"}
+          aria-controls="menu-movil"
+          aria-label={open === "mobile" ? "Cerrar menú" : "Abrir menú"}
+          onClick={() => setOpen(open === "mobile" ? null : "mobile")}
+          className="-mr-2 flex size-12 items-center justify-center rounded-full text-title lg:hidden"
+        >
+          {open === "mobile" ? <X aria-hidden /> : <Menu aria-hidden />}
+        </button>
+      </div>
+
+      <nav
+        id="menu-movil"
+        aria-label="Menú móvil"
+        hidden={open !== "mobile"}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-surface bg-white px-5 pt-3 pb-6 lg:hidden"
+      >
+        <ul className="font-display text-xl font-medium text-title">
+          {[
+            ...links.slice(0, 2),
+            ...areas.map(({ href, name }) => ({ href, name })),
+            ...links.slice(2),
+          ].map(({ href, name }) => (
+            <li key={name} className="border-b border-surface">
+              <Link href={href} onClick={() => setOpen(null)} className="block py-3.5" aria-current={path === href ? "page" : undefined}>
+                {name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Button href={appointmentUrl} className="mt-6 w-full">
+          Solicitar cita
+        </Button>
+      </nav>
+    </header>
+  );
+}
