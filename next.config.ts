@@ -4,6 +4,8 @@ const config: NextConfig = {
   // Genera un servidor mínimo para la imagen de Docker.
   output: "standalone",
   poweredByHeader: false,
+  // Evita que `next dev` genere archivos AGENTS.md en el repositorio.
+  agentRules: false,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
