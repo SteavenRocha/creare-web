@@ -4,13 +4,13 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type SyntheticEvent, useEffect, useRef, useState } from "react";
 import type { Img } from "@/content/types";
 import { Button, cx, Photo } from "./ui";
 
 type AreaLink = { href: string; name: string; text: string; image: Img };
 
-const pill = "flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-title hover:bg-surface";
+const option = "relative flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-title";
 
 export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointmentUrl: string }) {
   const path = usePathname();
@@ -51,6 +51,14 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
     };
   }, [open]);
 
+  // Un solo resaltado que se desliza de una opción a otra (Sliding Pill). Si estaba oculto, aparece en su sitio.
+  const [pill, setPill] = useState({ left: 0, width: 0, visible: false, slide: false });
+  const movePill = ({ currentTarget }: SyntheticEvent<HTMLElement>) => {
+    const { offsetLeft: left, offsetWidth: width } = currentTarget;
+    setPill((now) => ({ left, width, visible: true, slide: now.visible }));
+  };
+  const hidePill = () => setPill((now) => ({ ...now, visible: false }));
+
   const links = [
     { href: "/", name: "Inicio" },
     { href: "/nosotros", name: "Nosotros" },
@@ -63,7 +71,9 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
       href={href}
       onClick={() => setOpen(null)}
       aria-current={path === href ? "page" : undefined}
-      className={pill}
+      onMouseEnter={movePill}
+      onFocus={movePill}
+      className={option}
     >
       {name}
     </Link>
@@ -82,17 +92,32 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
         <nav
           aria-label="Principal"
           className="absolute left-1/2 hidden -translate-x-1/2 rounded-full border border-surface bg-white p-1 lg:flex"
+          onMouseLeave={hidePill}
+          onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && hidePill()}
         >
+          <span
+            aria-hidden
+            className={cx(
+              "absolute inset-y-1 left-0 rounded-full bg-surface duration-300 ease-out",
+              pill.slide ? "transition-[translate,width,opacity]" : "transition-opacity",
+              !pill.visible && "opacity-0",
+            )}
+            style={{ width: pill.width, translate: pill.left }}
+          />
           {links.slice(0, 2).map(item)}
           <button
             ref={areasButton}
             type="button"
             aria-expanded={open === "areas"}
             aria-controls="menu-areas"
-            onMouseEnter={openAreas}
+            onMouseEnter={(event) => {
+              movePill(event);
+              openAreas();
+            }}
             onMouseLeave={closeAreasSoon}
+            onFocus={movePill}
             onClick={(event) => setOpen(open === "areas" && event.detail === 0 ? null : "areas")}
-            className={cx(pill, open === "areas" && "bg-surface")}
+            className={option}
           >
             Servicios
             <ChevronDown size={16} aria-hidden className={cx("transition-transform", open === "areas" && "rotate-180")} />
@@ -109,7 +134,12 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
             <div className="flex gap-6 rounded-card bg-white p-6 shadow-xl">
               <div className="flex-1">
                 <p className="px-4 pt-3 pb-5 text-sm">Áreas de atención</p>
-                <ul>
+                <ul className="relative">
+                  <li
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-14 rounded-lg bg-surface transition-[translate] duration-300 ease-out"
+                    style={{ translate: `0 ${current * 100}%` }}
+                  />
                   {areas.map((entry, index) => (
                     <li key={entry.href}>
                       <Link
@@ -117,10 +147,7 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
                         onClick={() => setOpen(null)}
                         onMouseEnter={() => setCurrent(index)}
                         onFocus={() => setCurrent(index)}
-                        className={cx(
-                          "flex h-14 items-center justify-between rounded-lg px-4 text-sm font-medium text-title",
-                          index === current && "bg-surface",
-                        )}
+                        className="relative flex h-14 items-center justify-between rounded-lg px-4 text-sm font-medium text-title"
                       >
                         {entry.name}
                         {index === current && <ArrowRight size={16} aria-hidden />}
