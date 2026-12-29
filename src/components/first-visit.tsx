@@ -114,20 +114,24 @@ export function FirstVisit({ question, appointmentUrl }: { question: string; app
             aria-labelledby={`paso-${current}`}
             className="relative h-[520px] overflow-hidden rounded-card bg-primary-100 lg:h-[720px]"
           >
-            {chats[current] ? (
-              <Phone className="mx-auto mt-10 h-[744px] w-[300px] lg:mt-16 lg:w-[348px]">{chats[current]}</Phone>
-            ) : (
-              <>
-                <Image
-                  src="/images/inicio/consulta.webp"
-                  alt="Una especialista conversa con una paciente"
-                  fill
-                  sizes="(min-width: 1024px) 588px, 100vw"
-                  className="object-cover"
-                />
-                <PhotoLabel className="bottom-6 left-6">Consulta presencial en CREARE, Trujillo</PhotoLabel>
-              </>
-            )}
+            {chats.map((chat, index) => (
+              <div key={steps[index].title} aria-hidden={index !== current} className="swap">
+                {chat ? (
+                  <Phone className="mx-auto mt-10 h-[744px] w-[300px] lg:mt-16 lg:w-[348px]">{chat}</Phone>
+                ) : (
+                  <>
+                    <Image
+                      src="/images/inicio/consulta.webp"
+                      alt="Una especialista conversa con una paciente"
+                      fill
+                      sizes="(min-width: 1024px) 588px, 100vw"
+                      className="object-cover"
+                    />
+                    <PhotoLabel className="bottom-6 left-6">Consulta presencial en CREARE, Trujillo</PhotoLabel>
+                  </>
+                )}
+              </div>
+            ))}
           </div>
         </BlurFade>
       </div>

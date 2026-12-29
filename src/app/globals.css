@@ -145,6 +145,25 @@
   }
 }
 
+/*
+ * Fundido entre capas superpuestas: la que entra se asienta desde un leve acercamiento.
+ * Todas quedan en la página, así la siguiente foto ya está cargada; se ocultan con `aria-hidden`.
+ */
+@utility swap {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.45s;
+  &[aria-hidden="true"] {
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(1.06);
+    transition-timing-function: ease-in;
+  }
+}
+
 /* Fondo de vidrio esmerilado detrás de ventanas y menús. */
 @utility glass {
   background-color: rgb(48 41 50 / 0.25);

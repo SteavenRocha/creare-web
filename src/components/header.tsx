@@ -158,10 +158,16 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
               </div>
               <div className="w-[360px]">
                 <div className="relative h-[280px] overflow-hidden rounded-card bg-surface">
-                  <Photo image={area.image} sizes="360px" />
+                  {areas.map((entry, index) => (
+                    <div key={entry.href} aria-hidden={index !== current} className="swap">
+                      <Photo image={entry.image} sizes="360px" />
+                    </div>
+                  ))}
                 </div>
-                <p className="mt-6 font-display text-xl font-medium text-title">{area.name}</p>
-                <p className="mt-2 min-h-[72px]">{area.text}</p>
+                <div key={area.href} className="transition-opacity duration-500 starting:opacity-0">
+                  <p className="mt-6 font-display text-xl font-medium text-title">{area.name}</p>
+                  <p className="mt-2 min-h-[72px]">{area.text}</p>
+                </div>
               </div>
             </div>
           </div>
