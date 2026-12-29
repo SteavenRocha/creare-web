@@ -104,6 +104,44 @@
   }
 }
 
+/* Ventana que entra subiendo con suavidad y sale igual, también al cerrar con Esc. */
+@utility modal {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 0.25s ease-in,
+    transform 0.25s ease-in,
+    display 0.25s allow-discrete,
+    overlay 0.25s allow-discrete;
+  &::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.25s ease-in,
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+  &:not([open]) {
+    pointer-events: none;
+  }
+  &[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.4s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    &::backdrop {
+      opacity: 1;
+      transition-duration: 0.4s;
+    }
+    @starting-style {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+      &::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -114,5 +152,14 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sin JavaScript o al imprimir, nada queda oculto a la espera de su animación. */
+@media (scripting: none), print {
+  [data-blur-fade] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
   }
 }

@@ -2,7 +2,9 @@ import { Quote } from "lucide-react";
 import Image from "next/image";
 import type { Partner, Testimonial, TextItem } from "@/content/types";
 import { isPreview } from "@/lib/env";
+import { BlurFade } from "./blur-fade";
 import { BrandIcon, Icon } from "./icons";
+import { SlideUpText } from "./slide-up-text";
 import { Slider } from "./slider";
 import { Button, cx, Heading, Photo, Section, SmartLink } from "./ui";
 
@@ -25,31 +27,35 @@ export function Costs({
     <Section id="costos">
       <div className="grid gap-10 lg:grid-cols-[1fr_608px]">
         <div className="lg:pr-10">
-          <h2 className="type-h2">{title}</h2>
-          <p className="mt-4 text-lg leading-7">{text}</p>
-          <Button href={url} icon={<BrandIcon name="whatsapp" />} className="mt-8">
-            Consultar costos
-          </Button>
+          <SlideUpText className="type-h2">{title}</SlideUpText>
+          <BlurFade delay={0.15}>
+            <p className="mt-4 text-lg leading-7">{text}</p>
+            <Button href={url} icon={<BrandIcon name="whatsapp" />} className="mt-8">
+              Consultar costos
+            </Button>
+          </BlurFade>
         </div>
-        <ul className="divide-y divide-primary-200 rounded-card bg-surface px-5 py-2 sm:px-10 sm:py-4">
-          {items.map((item, index) => (
-            <li key={item.title} className="flex gap-5 py-6">
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-card bg-white text-primary-700">
-                <Icon name={costIcons[index] ?? "clipboard"} />
-              </span>
-              <div>
-                <h3 className="type-h6">{item.title}</h3>
-                <p className="mt-2">{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <BlurFade delay={0.1}>
+          <ul className="divide-y divide-primary-200 rounded-card bg-surface px-5 py-2 sm:px-10 sm:py-4">
+            {items.map((item, index) => (
+              <li key={item.title} className="flex gap-5 py-6">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-card bg-white text-primary-700">
+                  <Icon name={costIcons[index] ?? "clipboard"} />
+                </span>
+                <div>
+                  <h3 className="type-h6">{item.title}</h3>
+                  <p className="mt-2">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </BlurFade>
       </div>
       {partners.length > 0 && (
-        <div className="mt-14">
+        <BlurFade className="mt-14">
           <h3 className="type-h6">Convenios institucionales y bancarios</h3>
           <Partners partners={partners} />
-        </div>
+        </BlurFade>
       )}
     </Section>
   );
@@ -136,7 +142,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
 export function ClosingBanner({ text, url }: { text: string; url: string }) {
   return (
     <Section>
-      <div className="relative flex min-h-[600px] items-end overflow-hidden rounded-card bg-[#4c3036] p-6 sm:p-9 lg:min-h-[440px] lg:items-center">
+      <BlurFade className="relative flex min-h-[600px] items-end overflow-hidden rounded-card bg-[#4c3036] p-6 sm:p-9 lg:min-h-[440px] lg:items-center">
         <Image
           src="/images/inicio/cierre.webp"
           alt=""
@@ -146,13 +152,15 @@ export function ClosingBanner({ text, url }: { text: string; url: string }) {
         />
         <div className="absolute inset-0 bg-linear-to-t from-[#4c3036] from-45% to-transparent to-80% lg:hidden" />
         <div className="relative max-w-[631px] text-white">
-          <h2 className="type-h2 text-white">¿Tienes dudas o no sabes por dónde empezar?</h2>
+          <SlideUpText delay={0.3} className="type-h2 text-white">
+            ¿Tienes dudas o no sabes por dónde empezar?
+          </SlideUpText>
           <p className="mt-4 text-lg leading-7">{text}</p>
           <Button href={url} variant="light" icon={<BrandIcon name="whatsapp" className="text-[#25d366]" />} className="mt-7">
             Escríbenos por WhatsApp
           </Button>
         </div>
-      </div>
+      </BlurFade>
     </Section>
   );
 }

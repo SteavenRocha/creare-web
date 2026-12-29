@@ -1,11 +1,14 @@
 "use client";
 
+import { SlideUpText } from "@/components/slide-up-text";
 import { Section } from "@/components/ui";
 
 export default function ErrorPage() {
   return (
     <Section className="text-center">
-      <h1 className="type-h1">No pudimos cargar esta página.</h1>
+      <SlideUpText as="h1" className="type-h1">
+        No pudimos cargar esta página.
+      </SlideUpText>
       <p className="mt-5 text-lg leading-7">Vuelve a intentarlo en unos minutos.</p>
       <button
         type="button"

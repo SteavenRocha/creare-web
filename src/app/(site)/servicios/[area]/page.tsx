@@ -2,12 +2,15 @@ import { ArrowRight, GraduationCap, HeartHandshake, Microscope, Minus, Plus } fr
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { BlurFade } from "@/components/blur-fade";
 import { FirstVisit } from "@/components/first-visit";
+import { Hero } from "@/components/hero";
 import { Icon } from "@/components/icons";
 import { ClosingBanner, Costs } from "@/components/sections";
+import { SlideUpText } from "@/components/slide-up-text";
 import { Slider } from "@/components/slider";
 import { SpecialistCards } from "@/components/specialists";
-import { Button, CardArrow, cx, Heading, Photo, Section, SmartLink } from "@/components/ui";
+import { Button, CardArrow, cx, Heading, heroDelay, Photo, Section, SmartLink } from "@/components/ui";
 import { getSite } from "@/content";
 import type { Service } from "@/content/types";
 import { isPreview } from "@/lib/env";
@@ -55,29 +58,35 @@ export default async function AreaPage(props: Props) {
 
   return (
     <>
-      <Section className="lg:pt-10">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_568px]">
-          <div className="max-w-[568px]">
-            <h1 className="type-h1">{area.heroTitle}</h1>
-            <p className="mt-6 text-lg leading-7">{area.heroText}</p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <Button href={appointmentUrl}>Solicitar cita</Button>
-              <Button href="#servicios" variant="secondary">
-                {area.heroCta}
-              </Button>
+      <Hero>
+        <Section className="lg:pt-10">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_568px]">
+            <div className="max-w-[568px]">
+              <SlideUpText as="h1" delay={heroDelay.title} className="type-h1">
+                {area.heroTitle}
+              </SlideUpText>
+              <BlurFade delay={heroDelay.text}>
+                <p className="mt-6 text-lg leading-7">{area.heroText}</p>
+              </BlurFade>
+              <BlurFade delay={heroDelay.buttons} className="mt-8 flex flex-col gap-4 sm:flex-row">
+                <Button href={appointmentUrl}>Solicitar cita</Button>
+                <Button href="#servicios" variant="secondary">
+                  {area.heroCta}
+                </Button>
+              </BlurFade>
             </div>
+            <BlurFade className="relative aspect-square overflow-hidden rounded-card bg-surface">
+              <Photo image={area.heroImage} sizes="(min-width: 1024px) 568px, 100vw" priority />
+            </BlurFade>
           </div>
-          <div className="relative aspect-square overflow-hidden rounded-card bg-surface">
-            <Photo image={area.heroImage} sizes="(min-width: 1024px) 568px, 100vw" priority />
-          </div>
-        </div>
-      </Section>
+        </Section>
+      </Hero>
 
       <Section>
         <Heading center title={area.aboutTitle} />
         <ul className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2">
-          {area.about.map((item) => (
-            <li key={item.title} className="relative h-[600px] overflow-hidden rounded-card bg-primary-50 p-6 sm:h-[696px] sm:p-12">
+          {area.about.map((item, index) => (
+            <BlurFade as="li" delay={(index % 2) * 0.1} key={item.title} className="relative h-[600px] overflow-hidden rounded-card bg-primary-50 p-6 sm:h-[696px] sm:p-12">
               <Photo image={item.image} sizes="(min-width: 1024px) 588px, 100vw" className="object-bottom" />
               <div
                 className="absolute inset-0"
@@ -89,7 +98,7 @@ export default async function AreaPage(props: Props) {
                 <h3 className="type-h4">{item.title}</h3>
                 <p className="mt-4 text-[17px] leading-7 text-[#5b5e6b]">{item.text}</p>
               </div>
-            </li>
+            </BlurFade>
           ))}
         </ul>
       </Section>
@@ -97,8 +106,8 @@ export default async function AreaPage(props: Props) {
       <Section id="situacion">
         <Heading title="¿Cuál es tu situación?" text={area.situationsText} />
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {area.situations.map((item) => (
-            <li key={item.title}>
+          {area.situations.map((item, index) => (
+            <BlurFade as="li" delay={(index % 3) * 0.1} key={item.title}>
               <a href={`#${item.target}`} className="group flex h-full flex-col rounded-card bg-surface p-7 lg:min-h-80 lg:p-8">
                 <span className="flex size-14 items-center justify-center rounded-card bg-white text-primary-700">
                   <Icon name={item.icon} />
@@ -110,7 +119,7 @@ export default async function AreaPage(props: Props) {
                   <ArrowRight size={20} aria-hidden className="transition-transform group-hover:translate-x-1" />
                 </span>
               </a>
-            </li>
+            </BlurFade>
           ))}
         </ul>
       </Section>
@@ -120,7 +129,7 @@ export default async function AreaPage(props: Props) {
         {area.groups.map((group) => (
           <div key={group.id} id={group.id} className="mt-14 lg:mt-20">
             {group.services.length > 3 ? (
-              <Slider label={group.title} heading={<h3 className="type-h3">{group.title}</h3>}>
+              <Slider label={group.title} heading={<SlideUpText as="h3" className="type-h3">{group.title}</SlideUpText>}>
                 {group.services.map((service) => (
                   <li key={service.name} className="w-[82%] shrink-0 snap-start sm:w-[384px]">
                     <ServiceCard service={service} url={serviceUrl} />
@@ -129,12 +138,14 @@ export default async function AreaPage(props: Props) {
               </Slider>
             ) : (
               <>
-                <h3 className="type-h3">{group.title}</h3>
+                <SlideUpText as="h3" className="type-h3">
+                  {group.title}
+                </SlideUpText>
                 <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
-                  {group.services.map((service) => (
-                    <li key={service.name}>
+                  {group.services.map((service, index) => (
+                    <BlurFade as="li" delay={(index % 3) * 0.1} key={service.name}>
                       <ServiceCard service={service} url={serviceUrl} />
-                    </li>
+                    </BlurFade>
                   ))}
                 </ul>
               </>
@@ -145,14 +156,16 @@ export default async function AreaPage(props: Props) {
 
       <Section id="estudios">
         <Heading title={area.studiesTitle} text={area.studiesText} />
-        <ul className="mt-10 flex flex-wrap gap-4 lg:gap-8">
-          {area.studies.map((name) => (
-            <li key={name} className="flex min-h-[60px] items-center gap-3 rounded-card bg-surface px-6 text-lg font-medium text-title">
-              <Microscope size={24} strokeWidth={1.5} className="text-primary-700" aria-hidden />
-              {name}
-            </li>
-          ))}
-        </ul>
+        <BlurFade>
+          <ul className="mt-10 flex flex-wrap gap-4 lg:gap-8">
+            {area.studies.map((name) => (
+              <li key={name} className="flex min-h-[60px] items-center gap-3 rounded-card bg-surface px-6 text-lg font-medium text-title">
+                <Microscope size={24} strokeWidth={1.5} className="text-primary-700" aria-hidden />
+                {name}
+              </li>
+            ))}
+          </ul>
+        </BlurFade>
       </Section>
 
       <FirstVisit question={area.chatQuestion} appointmentUrl={appointmentUrl} />
@@ -201,8 +214,10 @@ export default async function AreaPage(props: Props) {
                 </div>
               ),
             },
-          ].map((card) => (
-            <li
+          ].map((card, index) => (
+            <BlurFade
+              as="li"
+              delay={index * 0.1}
               key={card.title}
               className={cx("relative flex h-[420px] flex-col justify-between overflow-hidden rounded-card p-7 lg:h-[520px] lg:p-10", card.style)}
             >
@@ -217,7 +232,7 @@ export default async function AreaPage(props: Props) {
                 <p className="mt-4">{card.text}</p>
               </div>
               {card.foot}
-            </li>
+            </BlurFade>
           ))}
         </ul>
       </Section>
@@ -243,7 +258,7 @@ export default async function AreaPage(props: Props) {
         <Section id="preguntas">
           <div className="grid gap-10 lg:grid-cols-[1fr_608px]">
             <Heading title="Preguntas frecuentes." text="Resolvemos las dudas más comunes antes de tu primera consulta." />
-            <div className="space-y-4">
+            <BlurFade delay={0.1} className="space-y-4">
               {area.faqs.map((faq, index) => (
                 <details key={faq.question} open={index === 0} className="group rounded-card bg-surface open:bg-primary-50">
                   <summary className="flex list-none items-center justify-between gap-4 rounded-card p-6 font-display text-lg font-medium text-title [&::-webkit-details-marker]:hidden">
@@ -256,7 +271,7 @@ export default async function AreaPage(props: Props) {
                   </p>
                 </details>
               ))}
-            </div>
+            </BlurFade>
           </div>
         </Section>
       )}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Milestone } from "@/content/types";
+import { BlurFade } from "./blur-fade";
 import { cx, Photo } from "./ui";
 
 export function History({ milestones }: { milestones: Milestone[] }) {
@@ -9,7 +10,7 @@ export function History({ milestones }: { milestones: Milestone[] }) {
   const [current, setCurrent] = useState(Math.floor((milestones.length - 1) / 2));
   const milestone = milestones[current];
   return (
-    <div className="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-[544px_1fr_auto] lg:gap-12">
+    <BlurFade className="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-[544px_1fr_auto] lg:gap-12">
       <div className="relative aspect-square overflow-hidden rounded-card bg-surface">
         <Photo key={current} image={milestone.image} sizes="(min-width: 1024px) 544px, 100vw" />
       </div>
@@ -35,6 +36,6 @@ export function History({ milestones }: { milestones: Milestone[] }) {
           </li>
         ))}
       </ul>
-    </div>
+    </BlurFade>
   );
 }

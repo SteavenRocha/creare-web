@@ -3,6 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Img } from "@/content/types";
+import { BlurFade } from "./blur-fade";
+import { SlideUpText } from "./slide-up-text";
+
+/** Segundos de espera en la portada: primero las fotos, luego los botones y al final los textos. */
+export const heroDelay = { buttons: 0.5, title: 0.9, text: 1.2 };
 
 export const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(" ");
 
@@ -27,8 +32,12 @@ export function Heading({
 }) {
   return (
     <div className={cx("max-w-[760px]", center && "mx-auto text-center", className)}>
-      <h2 className="type-h2">{title}</h2>
-      {text && <p className="mt-4 text-pretty text-lg leading-7">{text}</p>}
+      <SlideUpText className="type-h2">{title}</SlideUpText>
+      {text && (
+        <BlurFade delay={0.15}>
+          <p className="mt-4 text-pretty text-lg leading-7">{text}</p>
+        </BlurFade>
+      )}
     </div>
   );
 }

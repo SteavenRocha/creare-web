@@ -4,6 +4,7 @@ import { GraduationCap, Plus, Star, UserRound, X } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Img, Specialist } from "@/content/types";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
+import { BlurFade } from "./blur-fade";
 import { BrandIcon } from "./icons";
 import { Button, cx, Photo } from "./ui";
 
@@ -21,7 +22,7 @@ function useDetails(whatsapp: string) {
       ref={dialog}
       aria-labelledby="especialista-nombre"
       onClick={(event) => event.target === event.currentTarget && close()}
-      className="max-h-[92dvh] w-[min(1080px,calc(100vw-24px))] overflow-y-auto rounded-card bg-white text-body backdrop:bg-[#302932]/25 backdrop:backdrop-blur-sm"
+      className="modal max-h-[92dvh] w-[min(1080px,calc(100vw-24px))] overflow-y-auto rounded-card bg-white text-body backdrop:bg-[#302932]/25 backdrop:backdrop-blur-sm"
     >
       {person && (
         <div className="grid md:grid-cols-[42%_1fr]">
@@ -98,8 +99,8 @@ export function SpecialistCards({ people, whatsapp }: { people: Specialist[]; wh
   return (
     <>
       <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-        {people.map((person) => (
-          <li key={person.id}>
+        {people.map((person, index) => (
+          <BlurFade as="li" delay={(index % 3) * 0.1} key={person.id}>
             <button type="button" onClick={() => open(person)} className="group block w-full text-left">
               <span className="relative block h-[400px] overflow-hidden rounded-card bg-surface lg:h-[460px]">
                 {!person.photo && (
@@ -122,7 +123,7 @@ export function SpecialistCards({ people, whatsapp }: { people: Specialist[]; wh
               <span className="mt-6 block text-2xl font-medium text-primary-800">{person.name}</span>
               <span className="mt-1.5 block">{[person.founder, person.specialty].filter(Boolean).join(" · ")}</span>
             </button>
-          </li>
+          </BlurFade>
         ))}
       </ul>
       {modal}
@@ -136,7 +137,7 @@ export function TeamPhoto({ image, people, whatsapp }: { image: Img; people: Spe
   const { open, modal } = useDetails(whatsapp);
   return (
     <>
-      <div className="relative aspect-[7/9] overflow-hidden rounded-card bg-surface">
+      <BlurFade delay={0.1} className="relative aspect-[7/9] overflow-hidden rounded-card bg-surface">
         <Photo image={image} sizes="(min-width: 1024px) 560px, 100vw" />
         {people.map(
           (person) =>
@@ -165,7 +166,7 @@ export function TeamPhoto({ image, people, whatsapp }: { image: Img; people: Spe
               </button>
             ),
         )}
-      </div>
+      </BlurFade>
       {modal}
     </>
   );

@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { BlurFade } from "./blur-fade";
 import { cx } from "./ui";
 
 /** Carrusel con desplazamiento nativo: también funciona con el dedo y el teclado. */
@@ -49,18 +50,20 @@ export function Slider({ heading, label, children }: { heading: ReactNode; label
     <div>
       <div className="flex flex-wrap items-end justify-between gap-6">
         {heading}
-        <div className={cx("flex gap-3 lg:gap-6", edges.start && edges.end && "hidden")}>
+        <BlurFade className={cx("flex gap-3 lg:gap-6", edges.start && edges.end && "hidden")}>
           {arrow(-1, edges.start, "Anterior", <ArrowLeft aria-hidden />)}
           {arrow(1, edges.end, "Siguiente", <ArrowRight aria-hidden />)}
-        </div>
+        </BlurFade>
       </div>
-      <ul
-        ref={track}
-        aria-label={label}
-        className="no-scrollbar -mx-5 mt-8 flex snap-x scroll-px-5 items-start gap-6 overflow-x-auto px-5 py-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mt-10"
-      >
-        {children}
-      </ul>
+      <BlurFade>
+        <ul
+          ref={track}
+          aria-label={label}
+          className="no-scrollbar -mx-5 mt-8 flex snap-x scroll-px-5 items-start gap-6 overflow-x-auto px-5 py-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mt-10"
+        >
+          {children}
+        </ul>
+      </BlurFade>
     </div>
   );
 }
