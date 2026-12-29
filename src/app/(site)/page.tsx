@@ -55,7 +55,6 @@ export default async function HomePage() {
             </Button>
           </BlurFade>
           <div className="relative mt-12 lg:mt-16">
-            <div className="absolute -inset-x-6 top-1/2 h-px bg-primary-200" aria-hidden />
             <BlurFade className="relative mx-auto aspect-[4/5] max-w-[1200px] overflow-hidden rounded-panel bg-surface sm:aspect-video">
               <Photo image={home.heroImage} sizes="(min-width: 1200px) 1200px, 100vw" priority className="max-sm:object-[62%_50%]" />
             </BlurFade>
