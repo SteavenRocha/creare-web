@@ -24,6 +24,18 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
   const mobileButton = useRef<HTMLButtonElement>(null);
   const area = areas[current];
 
+  // El menú de Servicios espera un instante antes de cerrarse, para dar tiempo a llevar el cursor hasta él.
+  const closing = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const openAreas = () => {
+    clearTimeout(closing.current);
+    setOpen("areas");
+  };
+  const closeAreasSoon = () => {
+    clearTimeout(closing.current);
+    closing.current = setTimeout(() => setOpenOn((now) => (now?.menu === "areas" ? null : now)), 150);
+  };
+  useEffect(() => () => clearTimeout(closing.current), []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -51,17 +63,17 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
       href={href}
       onClick={() => setOpen(null)}
       aria-current={path === href ? "page" : undefined}
-      className={cx(pill, path === href && "bg-surface")}
+      className={pill}
     >
       {name}
     </Link>
   );
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
-      {open && (
-        <div className="fixed inset-0 h-dvh bg-[#302932]/25 backdrop-blur-sm" onClick={() => setOpen(null)} aria-hidden />
-      )}
+    <header className="sticky top-0 z-40">
+      {/* El desenfoque va en su propia capa: si estuviera en el header, anularía el del fondo del menú. */}
+      <div className="absolute inset-0 bg-white/95 backdrop-blur" aria-hidden />
+      <div hidden={!open} onClick={() => setOpen(null)} className="soft-in glass fixed inset-0 [--soft-from:none]" aria-hidden />
       <div className="relative mx-auto flex h-[72px] max-w-[1248px] items-center justify-between px-5 sm:px-6 lg:h-[88px]">
         <Link href="/" aria-label="CREARE, ir al inicio" onClick={() => setOpen(null)}>
           <Image src="/images/logo.webp" alt="" width={180} height={45} preload className="h-auto w-32 lg:w-[180px]" />
@@ -70,7 +82,6 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
         <nav
           aria-label="Principal"
           className="absolute left-1/2 hidden -translate-x-1/2 rounded-full border border-surface bg-white p-1 lg:flex"
-          onMouseLeave={() => open === "areas" && setOpen(null)}
         >
           {links.slice(0, 2).map(item)}
           <button
@@ -78,16 +89,23 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
             type="button"
             aria-expanded={open === "areas"}
             aria-controls="menu-areas"
-            onMouseEnter={() => setOpen("areas")}
+            onMouseEnter={openAreas}
+            onMouseLeave={closeAreasSoon}
             onClick={(event) => setOpen(open === "areas" && event.detail === 0 ? null : "areas")}
-            className={cx(pill, (open === "areas" || path.startsWith("/servicios")) && "bg-surface")}
+            className={cx(pill, open === "areas" && "bg-surface")}
           >
             Servicios
             <ChevronDown size={16} aria-hidden className={cx("transition-transform", open === "areas" && "rotate-180")} />
           </button>
           {links.slice(2).map(item)}
 
-          <div id="menu-areas" hidden={open !== "areas"} className="absolute top-full left-1/2 w-[672px] -translate-x-1/2 pt-2">
+          <div
+            id="menu-areas"
+            hidden={open !== "areas"}
+            onMouseEnter={openAreas}
+            onMouseLeave={closeAreasSoon}
+            className="soft-in absolute top-full left-1/2 w-[672px] -translate-x-1/2 pt-2"
+          >
             <div className="flex gap-6 rounded-card bg-white p-6 shadow-xl">
               <div className="flex-1">
                 <p className="px-4 pt-3 pb-5 text-sm">Áreas de atención</p>
@@ -143,7 +161,7 @@ export function Header({ areas, appointmentUrl }: { areas: AreaLink[]; appointme
         id="menu-movil"
         aria-label="Menú móvil"
         hidden={open !== "mobile"}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-surface bg-white px-5 pt-3 pb-6 lg:hidden"
+        className="soft-in absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-surface bg-white px-5 pt-3 pb-6 [--soft-from:translateY(-12px)] lg:hidden"
       >
         <ul className="font-display text-xl font-medium text-title">
           {[

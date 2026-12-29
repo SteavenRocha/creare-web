@@ -104,42 +104,51 @@
   }
 }
 
-/* Ventana que entra subiendo con suavidad y sale igual, también al cerrar con Esc. */
-@utility modal {
-  opacity: 0;
-  transform: translateY(16px) scale(0.98);
+/*
+ * Entrada y salida suaves para ventanas (<dialog>) y menús (atributo `hidden`).
+ * --soft-from cambia el punto de partida del movimiento.
+ */
+@utility soft-in {
+  --soft-hidden: var(--soft-from, translateY(16px) scale(0.98));
+  opacity: 1;
+  transform: none;
   transition:
-    opacity 0.25s ease-in,
-    transform 0.25s ease-in,
-    display 0.25s allow-discrete,
-    overlay 0.25s allow-discrete;
+    opacity 0.4s,
+    transform 0.4s,
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   &::backdrop {
-    opacity: 0;
-    transition:
-      opacity 0.25s ease-in,
-      display 0.25s allow-discrete,
-      overlay 0.25s allow-discrete;
-  }
-  &:not([open]) {
-    pointer-events: none;
-  }
-  &[open] {
     opacity: 1;
-    transform: none;
-    transition-duration: 0.4s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      opacity 0.4s ease-in,
+      display 0.4s allow-discrete,
+      overlay 0.4s allow-discrete;
+  }
+  @starting-style {
+    opacity: 0;
+    transform: var(--soft-hidden);
     &::backdrop {
-      opacity: 1;
-      transition-duration: 0.4s;
-    }
-    @starting-style {
       opacity: 0;
-      transform: translateY(16px) scale(0.98);
-      &::backdrop {
-        opacity: 0;
-      }
     }
   }
+  &:is([hidden], dialog:not([open])) {
+    opacity: 0;
+    transform: var(--soft-hidden);
+    pointer-events: none;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in;
+    &::backdrop {
+      opacity: 0;
+      transition-duration: 0.25s;
+    }
+  }
+}
+
+/* Fondo de vidrio esmerilado detrás de ventanas y menús. */
+@utility glass {
+  background-color: rgb(48 41 50 / 0.25);
+  backdrop-filter: blur(8px);
 }
 
 @media (prefers-reduced-motion: reduce) {

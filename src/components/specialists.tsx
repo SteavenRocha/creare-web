@@ -22,7 +22,7 @@ function useDetails(whatsapp: string) {
       ref={dialog}
       aria-labelledby="especialista-nombre"
       onClick={(event) => event.target === event.currentTarget && close()}
-      className="modal max-h-[92dvh] w-[min(1080px,calc(100vw-24px))] overflow-y-auto rounded-card bg-white text-body backdrop:bg-[#302932]/25 backdrop:backdrop-blur-sm"
+      className="soft-in max-h-[92dvh] w-[min(1080px,calc(100vw-24px))] overflow-y-auto rounded-card bg-white text-body backdrop:glass"
     >
       {person && (
         <div className="grid md:grid-cols-[42%_1fr]">
