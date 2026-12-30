@@ -27,9 +27,9 @@ export function Costs({
     <Section id="costos">
       <div className="grid gap-10 lg:grid-cols-[1fr_608px]">
         <div className="lg:pr-10">
-          <SlideUpText className="type-h2">{title}</SlideUpText>
+          <SlideUpText className="type-h3">{title}</SlideUpText>
           <BlurFade delay={0.15}>
-            <p className="mt-4 text-lg leading-7">{text}</p>
+            <p className="mt-4">{text}</p>
             <Button href={url} icon={<BrandIcon name="whatsapp" />} className="mt-8">
               Consultar costos
             </Button>
@@ -76,7 +76,7 @@ export function Partners({ partners }: { partners: Partner[] }) {
           <li
             key={partner.id}
             className={cx(
-              "flex h-24 items-center justify-center rounded-card border p-5 text-center text-sm lg:h-28",
+              "flex h-24 items-center justify-center rounded-card border p-5 text-center text-sm",
               partner.logo ? "border-line" : "border-dashed border-primary-200",
             )}
           >
@@ -112,7 +112,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
           <li key={item.id} className="w-[86%] shrink-0 snap-start rounded-card bg-surface p-7 sm:w-[420px] lg:w-[548px] lg:p-12">
             <figure>
               <Quote size={44} strokeWidth={1} className="rotate-180 text-primary-300" aria-hidden />
-              <blockquote className="mt-6 text-lg font-medium leading-7 text-title lg:text-xl lg:leading-8">
+              <blockquote className="mt-6 text-lg font-medium leading-7 text-title">
                 “{item.quote}”
               </blockquote>
               <figcaption className="mt-10 flex items-center gap-4">
@@ -142,7 +142,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
 export function ClosingBanner({ text, url }: { text: string; url: string }) {
   return (
     <Section>
-      <BlurFade className="relative flex min-h-[600px] items-end overflow-hidden rounded-card bg-[#4c3036] p-6 sm:p-9 lg:min-h-[440px] lg:items-center">
+      <BlurFade className="relative flex min-h-[600px] items-end overflow-hidden rounded-card bg-[#4c3036] p-6 sm:p-9 lg:min-h-[420px] lg:items-center">
         <Image
           src="/images/inicio/cierre.webp"
           alt=""
@@ -152,10 +152,10 @@ export function ClosingBanner({ text, url }: { text: string; url: string }) {
         />
         <div className="absolute inset-0 bg-linear-to-t from-[#4c3036] from-45% to-transparent to-80% lg:hidden" />
         <div className="relative max-w-[631px] text-white">
-          <SlideUpText delay={0.3} className="type-h2 text-white">
+          <SlideUpText delay={0.3} className="type-h3 text-white">
             ¿Tienes dudas o no sabes por dónde empezar?
           </SlideUpText>
-          <p className="mt-4 text-lg leading-7">{text}</p>
+          <p className="mt-4 max-w-[520px]">{text}</p>
           <Button href={url} variant="light" icon={<BrandIcon name="whatsapp" className="text-[#25d366]" />} className="mt-7">
             Escríbenos por WhatsApp
           </Button>

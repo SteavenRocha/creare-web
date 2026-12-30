@@ -6,7 +6,7 @@ import { Section } from "@/components/ui";
 export default function ErrorPage() {
   return (
     <Section className="text-center">
-      <SlideUpText as="h1" className="type-h1">
+      <SlideUpText as="h1" className="type-display">
         No pudimos cargar esta página.
       </SlideUpText>
       <p className="mt-5 text-lg leading-7">Vuelve a intentarlo en unos minutos.</p>

@@ -102,14 +102,14 @@ export function SpecialistCards({ people, whatsapp }: { people: Specialist[]; wh
         {people.map((person, index) => (
           <BlurFade as="li" delay={(index % 3) * 0.1} key={person.id}>
             <button type="button" onClick={() => open(person)} className="group block w-full text-left">
-              <span className="relative block h-[400px] overflow-hidden rounded-card bg-surface lg:h-[460px]">
+              <span className="relative block h-[400px] overflow-hidden rounded-card bg-surface">
                 {!person.photo && (
                   <UserRound size={120} strokeWidth={0.75} className="absolute inset-0 m-auto text-primary-300" aria-hidden />
                 )}
                 <Photo
                   image={person.photo}
                   sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-                  className="object-bottom pt-6"
+                  className="object-top pt-6"
                 />
                 <span className="absolute right-4 bottom-4 inline-flex h-14 items-center rounded-full bg-white px-4 font-semibold text-primary-700">
                   <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]">
@@ -137,7 +137,7 @@ export function TeamPhoto({ image, people, whatsapp }: { image: Img; people: Spe
   const { open, modal } = useDetails(whatsapp);
   return (
     <>
-      <BlurFade delay={0.1} className="relative aspect-[7/9] overflow-hidden rounded-card bg-surface">
+      <BlurFade delay={0.1} className="relative aspect-[28/31] overflow-hidden rounded-card bg-surface">
         <Photo image={image} sizes="(min-width: 1024px) 560px, 100vw" />
         {people.map(
           (person) =>

@@ -55,9 +55,9 @@ export function History({ milestones }: { milestones: Milestone[] }) {
           </div>
           <div aria-live="polite">
             <div key={current} className="transition-opacity duration-500 starting:opacity-0">
-              <p className="font-display text-7xl font-medium tracking-tight text-primary-700 lg:text-8xl">{milestone.label}</p>
-              <h3 className="type-h4 mt-3">{milestone.title}</h3>
-              <p className="mt-3 text-lg leading-7">{milestone.text}</p>
+              <p className="font-display text-6xl font-medium tracking-tight text-primary-700 lg:text-7xl">{milestone.label}</p>
+              <h3 className="type-h5 mt-3">{milestone.title}</h3>
+              <p className="mt-3">{milestone.text}</p>
             </div>
           </div>
           <ul className="order-first flex gap-2 lg:order-none lg:flex-col">

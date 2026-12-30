@@ -70,9 +70,9 @@ export function FirstVisit({ question, appointmentUrl }: { question: string; app
     <Section id="primera-consulta">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-6">
         <div className="lg:pr-20">
-          <SlideUpText className="type-h2">Así es tu primera consulta.</SlideUpText>
+          <SlideUpText className="type-h3">Así es tu primera consulta.</SlideUpText>
           <BlurFade delay={0.15}>
-            <p className="mt-4 text-lg leading-7">Saber qué va a pasar ayuda a dar el primer paso con tranquilidad.</p>
+            <p className="mt-4">Saber qué va a pasar ayuda a dar el primer paso con tranquilidad.</p>
             <div role="tablist" aria-label="Pasos de la primera consulta" aria-orientation="vertical" className="my-10" onKeyDown={onKeyDown}>
               {steps.map((step, index) => {
                 const active = index === current;
@@ -94,7 +94,7 @@ export function FirstVisit({ question, appointmentUrl }: { question: string; app
                       active ? "border-primary-700" : "border-primary-100 hover:border-primary-300",
                     )}
                   >
-                    <span className={cx("type-h5 block font-display font-medium", active ? "text-primary-700" : "text-title")}>
+                    <span className={cx("type-h6 block font-display font-medium", active ? "text-primary-700" : "text-title")}>
                       {index + 1}. {step.title}
                     </span>
                     <span className="mt-2 block">{step.text}</span>
@@ -112,7 +112,7 @@ export function FirstVisit({ question, appointmentUrl }: { question: string; app
             id="paso-panel"
             role="tabpanel"
             aria-labelledby={`paso-${current}`}
-            className="relative h-[520px] overflow-hidden rounded-card bg-primary-100 lg:h-[720px]"
+            className="relative h-[520px] overflow-hidden rounded-card bg-primary-100 lg:h-[620px]"
           >
             {chats.map((chat, index) => (
               <div key={steps[index].title} aria-hidden={index !== current} className="swap">

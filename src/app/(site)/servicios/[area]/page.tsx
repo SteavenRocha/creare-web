@@ -38,7 +38,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 function ServiceCard({ service, url }: { service: Service; url: string }) {
   return (
     <SmartLink href={url} label={`Consultar por ${service.name} en WhatsApp`} className="group block">
-      <div className="relative h-[340px] overflow-hidden rounded-card bg-surface lg:h-[420px]">
+      <div className="relative h-[340px] overflow-hidden rounded-card bg-surface lg:h-[400px]">
         <Photo image={service.image} sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw" />
         <CardArrow label="Consultar" className="absolute right-4 bottom-4" />
       </div>
@@ -62,7 +62,7 @@ export default async function AreaPage(props: Props) {
         <Section className="lg:pt-10">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_568px]">
             <div className="max-w-[568px]">
-              <SlideUpText as="h1" delay={heroDelay.title} className="type-h1">
+              <SlideUpText as="h1" delay={heroDelay.title} className="type-display">
                 {area.heroTitle}
               </SlideUpText>
               <BlurFade delay={heroDelay.text}>
@@ -86,7 +86,7 @@ export default async function AreaPage(props: Props) {
         <Heading center title={area.aboutTitle} />
         <ul className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2">
           {area.about.map((item, index) => (
-            <BlurFade as="li" delay={(index % 2) * 0.1} key={item.title} className="relative h-[600px] overflow-hidden rounded-card bg-primary-50 p-6 sm:h-[696px] sm:p-12">
+            <BlurFade as="li" delay={(index % 2) * 0.1} key={item.title} className="relative h-[560px] overflow-hidden rounded-card bg-primary-50 p-6 sm:h-[620px] sm:p-12">
               <Photo image={item.image} sizes="(min-width: 1024px) 588px, 100vw" className="object-bottom" />
               <div
                 className="absolute inset-0"
@@ -95,8 +95,8 @@ export default async function AreaPage(props: Props) {
                 }}
               />
               <div className="relative max-w-[440px]">
-                <h3 className="type-h4">{item.title}</h3>
-                <p className="mt-4 text-[17px] leading-7 text-[#5b5e6b]">{item.text}</p>
+                <h3 className="type-h5">{item.title}</h3>
+                <p className="mt-4 text-[#5b5e6b]">{item.text}</p>
               </div>
             </BlurFade>
           ))}
@@ -129,7 +129,7 @@ export default async function AreaPage(props: Props) {
         {area.groups.map((group) => (
           <div key={group.id} id={group.id} className="mt-14 lg:mt-20">
             {group.services.length > 3 ? (
-              <Slider label={group.title} heading={<SlideUpText as="h3" className="type-h3">{group.title}</SlideUpText>}>
+              <Slider label={group.title} heading={<SlideUpText as="h3" className="type-h4">{group.title}</SlideUpText>}>
                 {group.services.map((service) => (
                   <li key={service.name} className="w-[82%] shrink-0 snap-start sm:w-[384px]">
                     <ServiceCard service={service} url={serviceUrl} />
@@ -138,7 +138,7 @@ export default async function AreaPage(props: Props) {
               </Slider>
             ) : (
               <>
-                <SlideUpText as="h3" className="type-h3">
+                <SlideUpText as="h3" className="type-h4">
                   {group.title}
                 </SlideUpText>
                 <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
@@ -180,8 +180,8 @@ export default async function AreaPage(props: Props) {
               style: "bg-surface",
               foot: (
                 <div>
-                  <span className="flex size-24 items-center justify-center rounded-full bg-primary-700 text-white ring-1 ring-white ring-offset-4 ring-offset-primary-700">
-                    <GraduationCap size={44} strokeWidth={1.5} aria-hidden />
+                  <span className="flex size-20 items-center justify-center rounded-full bg-primary-700 text-white ring-1 ring-white ring-offset-4 ring-offset-primary-700">
+                    <GraduationCap size={34} strokeWidth={1.5} aria-hidden />
                   </span>
                   {isPreview && (
                     <p className="mt-5">
@@ -208,7 +208,7 @@ export default async function AreaPage(props: Props) {
                     <HeartHandshake size={34} strokeWidth={1.5} aria-hidden />
                   </span>
                   <p>
-                    <span className="block text-lg font-medium text-title">Sin presiones</span>
+                    <span className="block font-medium text-title">Sin presiones</span>
                     Decides a tu propio ritmo
                   </p>
                 </div>
@@ -219,7 +219,7 @@ export default async function AreaPage(props: Props) {
               as="li"
               delay={index * 0.1}
               key={card.title}
-              className={cx("relative flex h-[420px] flex-col justify-between overflow-hidden rounded-card p-7 lg:h-[520px] lg:p-10", card.style)}
+              className={cx("relative flex h-[400px] flex-col justify-between overflow-hidden rounded-card p-6.5 lg:h-[480px]", card.style)}
             >
               {!card.foot && (
                 <>
@@ -228,7 +228,7 @@ export default async function AreaPage(props: Props) {
                 </>
               )}
               <div className="relative">
-                <h3 className={cx("type-h4", !card.foot && "text-white")}>{card.title}</h3>
+                <h3 className={cx("text-lg", !card.foot && "text-white")}>{card.title}</h3>
                 <p className="mt-4">{card.text}</p>
               </div>
               {card.foot}

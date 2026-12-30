@@ -32,10 +32,10 @@ export function Heading({
 }) {
   return (
     <div className={cx("max-w-[760px]", center && "mx-auto text-center", className)}>
-      <SlideUpText className="type-h2">{title}</SlideUpText>
+      <SlideUpText className="type-h3">{title}</SlideUpText>
       {text && (
         <BlurFade delay={0.15}>
-          <p className="mt-4 text-pretty text-lg leading-7">{text}</p>
+          <p className="mt-4 text-pretty">{text}</p>
         </BlurFade>
       )}
     </div>
