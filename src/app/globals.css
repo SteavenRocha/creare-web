@@ -104,14 +104,13 @@
   }
 }
 
-/* Recorrido vertical sin fin; el contenido debe ir dos veces seguidas. */
-@utility animate-marquee-up {
-  --marquee-time: 60s;
-  animation: marquee-up var(--marquee-time) linear infinite;
+/* Recorrido horizontal sin fin; el contenido debe ir tres veces seguidas. */
+@utility animate-marquee {
+  animation: marquee 60s linear infinite;
 }
-@keyframes marquee-up {
+@keyframes marquee {
   to {
-    transform: translateY(-50%);
+    transform: translateX(calc(-100% / 3));
   }
 }
 
