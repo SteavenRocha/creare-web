@@ -96,7 +96,7 @@ export function Button({
       href={href}
       className={cx(
         "inline-flex items-center justify-center gap-2 rounded-full px-6 font-semibold whitespace-nowrap transition-colors",
-        small ? "h-9 text-sm" : "h-12",
+        small ? "h-10 text-sm" : "h-12",
         buttonStyles[variant],
         className,
       )}
