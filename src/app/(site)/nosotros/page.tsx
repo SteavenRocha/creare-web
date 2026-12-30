@@ -4,6 +4,7 @@ import { BlurFade } from "@/components/blur-fade";
 import { Hero } from "@/components/hero";
 import { History } from "@/components/history";
 import { Icon } from "@/components/icons";
+import { PhotoMarquee } from "@/components/photo-marquee";
 import { ClosingBanner, Partners, Testimonials } from "@/components/sections";
 import { SlideUpText } from "@/components/slide-up-text";
 import { SpecialistCards } from "@/components/specialists";
@@ -31,13 +32,9 @@ export default async function AboutPage() {
               <p className="mx-auto mt-6 max-w-[584px] text-pretty text-lg leading-7">{about.heroText}</p>
             </BlurFade>
           </div>
-          <ul className="no-scrollbar mt-12 flex snap-x gap-4 overflow-x-auto px-5 lg:mt-16 lg:justify-center lg:gap-6 lg:overflow-visible">
-            {about.gallery.map((image, index) => (
-              <BlurFade as="li" delay={index * 0.1} key={image.src} className="relative size-[280px] shrink-0 snap-center overflow-hidden rounded-card bg-surface lg:size-[400px]">
-                <Photo image={image} sizes="400px" priority />
-              </BlurFade>
-            ))}
-          </ul>
+          <div className="mt-12 lg:mt-16">
+            <PhotoMarquee photos={about.gallery} />
+          </div>
         </section>
       </Hero>
 

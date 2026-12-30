@@ -127,8 +127,10 @@ const about = defineType({
     defineField({
       name: "gallery",
       title: "Fotos de la portada",
+      description: "La portada usa seis fotos. Si hay menos, se repiten las primeras.",
       type: "array",
-      of: [defineArrayMember({ ...photo("photo", "Foto"), name: "photo" })],
+      // Debe llamarse "image": es el tipo con el que se guardan las fotos.
+      of: [defineArrayMember({ ...photo("image", "Foto"), name: "image" })],
       validation: (rule) => rule.min(3).max(6),
     }),
     text("historyTitle", "Historia: título"),

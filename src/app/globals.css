@@ -104,6 +104,17 @@
   }
 }
 
+/* Recorrido vertical sin fin; el contenido debe ir dos veces seguidas. */
+@utility animate-marquee-up {
+  --marquee-time: 60s;
+  animation: marquee-up var(--marquee-time) linear infinite;
+}
+@keyframes marquee-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
 /*
  * Entrada y salida suaves para ventanas (<dialog>) y menús (atributo `hidden`).
  * --soft-from cambia el punto de partida del movimiento.
