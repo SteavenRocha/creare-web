@@ -110,7 +110,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         }
       >
         {items.map((item) => (
-          <li key={item.id} className="w-[86%] shrink-0 snap-start rounded-card bg-surface p-7 sm:w-[420px] lg:w-[548px] lg:p-12">
+          <li key={item.id} className="w-[86%] shrink-0 snap-start rounded-card bg-surface p-7 sm:w-[420px] lg:w-[calc((100%-24px)/2)] lg:px-14 lg:py-12">
             <figure>
               <Quote size={44} strokeWidth={1} className="rotate-180 text-primary-300" aria-hidden />
               <blockquote className="mt-6 text-lg font-medium leading-7 text-title">
