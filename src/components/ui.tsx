@@ -79,8 +79,8 @@ const buttonStyles = {
 export function Button({
   href,
   variant = "primary",
-  icon = <ArrowRight size={20} aria-hidden />,
   small,
+  icon = <ArrowRight size={small ? 20 : 24} aria-hidden />,
   className,
   children,
 }: {
@@ -95,8 +95,8 @@ export function Button({
     <SmartLink
       href={href}
       className={cx(
-        "inline-flex items-center justify-center gap-3 rounded-full font-semibold whitespace-nowrap transition-colors",
-        small ? "h-12 px-6 text-sm" : "h-14 px-6 sm:px-7",
+        "inline-flex items-center justify-center gap-2 rounded-full px-6 font-semibold whitespace-nowrap transition-colors",
+        small ? "h-9 text-sm" : "h-12",
         buttonStyles[variant],
         className,
       )}
@@ -113,13 +113,13 @@ export function CardArrow({ label, className }: { label: string; className?: str
     <span
       aria-hidden
       className={cx(
-        "inline-flex h-14 items-center rounded-full bg-white px-4 font-semibold text-primary-700",
+        "inline-flex h-12 items-center rounded-full bg-white px-3 font-semibold text-primary-700 transition-[padding] duration-300 group-hover:pr-6 group-focus-visible:pr-6",
         className,
       )}
     >
       <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]">
         <span className="overflow-hidden whitespace-nowrap">
-          <span className="pr-4 pl-2.5">{label}</span>
+          <span className="pr-2 pl-3">{label}</span>
         </span>
       </span>
       <ArrowUpRight size={24} strokeWidth={1.75} />

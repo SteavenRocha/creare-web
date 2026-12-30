@@ -30,7 +30,7 @@ export function Costs({
           <SlideUpText className="type-h3">{title}</SlideUpText>
           <BlurFade delay={0.15}>
             <p className="mt-4">{text}</p>
-            <Button href={url} icon={<BrandIcon name="whatsapp" />} className="mt-8">
+            <Button href={url} icon={<BrandIcon name="whatsapp" size={24} />} className="mt-8">
               Consultar costos
             </Button>
           </BlurFade>
@@ -123,7 +123,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
                 )}
                 <span>
                   <span className="block text-lg font-medium text-primary-800">{item.author}</span>
-                  <span>{item.detail}</span>
+                  <span className="text-lg">{item.detail}</span>
                 </span>
               </figcaption>
             </figure>
@@ -156,7 +156,7 @@ export function ClosingBanner({ text, url }: { text: string; url: string }) {
             ¿Tienes dudas o no sabes por dónde empezar?
           </SlideUpText>
           <p className="mt-4 max-w-[520px]">{text}</p>
-          <Button href={url} variant="light" icon={<BrandIcon name="whatsapp" className="text-[#25d366]" />} className="mt-7">
+          <Button href={url} variant="light" icon={<BrandIcon name="whatsapp" size={24} className="text-[#25d366]" />} className="mt-7">
             Escríbenos por WhatsApp
           </Button>
         </div>

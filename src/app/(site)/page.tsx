@@ -275,7 +275,7 @@ export default async function HomePage() {
                   Escuchar en Spotify
                 </Button>
               ) : (
-                <p className="mt-7 inline-flex h-14 items-center rounded-full bg-white px-6 text-sm font-semibold whitespace-nowrap text-primary-700 sm:text-base">
+                <p className="mt-7 inline-flex h-12 items-center rounded-full bg-white px-6 font-semibold whitespace-nowrap text-primary-700">
                   Enlace de Spotify por confirmar
                 </p>
               )}
@@ -354,7 +354,7 @@ export default async function HomePage() {
             Cuéntanos qué necesitas por WhatsApp. Escribir no confirma una cita: el equipo de CREARE coordinará contigo la
             fecha y la hora.
           </p>
-          <Button href={infoUrl} icon={<BrandIcon name="whatsapp" />} className="mt-8">
+          <Button href={infoUrl} icon={<BrandIcon name="whatsapp" size={24} />} className="mt-8">
             Escríbenos por WhatsApp
           </Button>
         </BlurFade>

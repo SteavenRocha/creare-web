@@ -81,7 +81,7 @@ function useDetails(whatsapp: string) {
             <p className="mt-2 whitespace-pre-line">{person.bio || "Presentación por completar con cada especialista."}</p>
             <Button
               href={whatsappUrl(whatsapp, person.confirmed ? messages.specialist(person.name) : messages.appointment)}
-              icon={<BrandIcon name="whatsapp" />}
+              icon={<BrandIcon name="whatsapp" size={24} />}
               className="mt-8"
             >
               Solicitar cita
@@ -111,10 +111,10 @@ export function SpecialistCards({ people, whatsapp }: { people: Specialist[]; wh
                   sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
                   className="object-top pt-6"
                 />
-                <span className="absolute right-4 bottom-4 inline-flex h-14 items-center rounded-full bg-white px-4 font-semibold text-primary-700">
+                <span className="absolute right-4 bottom-4 inline-flex h-12 items-center rounded-full bg-white px-3 font-semibold text-primary-700 transition-[padding] duration-300 group-hover:pr-6 group-focus-visible:pr-6">
                   <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]">
                     <span className="overflow-hidden whitespace-nowrap">
-                      <span className="pr-4 pl-2.5">Ver detalles</span>
+                      <span className="pr-2 pl-3">Ver detalles</span>
                     </span>
                   </span>
                   <Plus size={24} strokeWidth={1.75} aria-hidden />

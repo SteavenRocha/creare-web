@@ -68,7 +68,7 @@ export function History({ milestones }: { milestones: Milestone[] }) {
                   aria-pressed={index === current}
                   onClick={() => goTo(index)}
                   className={cx(
-                    "px-3 py-2.5 text-xl transition-colors",
+                    "px-3 py-2.5 text-xl lg:text-2xl transition-colors",
                     index === current ? "font-medium text-primary-700" : "hover:text-primary-700",
                   )}
                 >

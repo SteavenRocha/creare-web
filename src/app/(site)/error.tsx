@@ -13,7 +13,7 @@ export default function ErrorPage() {
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="mt-8 h-14 rounded-full bg-primary-700 px-7 font-semibold text-white hover:bg-primary-800"
+        className="mt-8 h-12 rounded-full bg-primary-700 px-6 font-semibold text-white hover:bg-primary-800"
       >
         Volver a intentar
       </button>

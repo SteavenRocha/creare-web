@@ -116,7 +116,7 @@ export default async function AreaPage(props: Props) {
                 <p className="mt-3">{item.text}</p>
                 <span className="mt-auto flex items-center gap-3 pt-6 font-semibold text-primary-700">
                   {item.cta}
-                  <ArrowRight size={20} aria-hidden className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight size={24} aria-hidden className="transition-transform group-hover:translate-x-1" />
                 </span>
               </a>
             </BlurFade>
@@ -159,7 +159,7 @@ export default async function AreaPage(props: Props) {
         <BlurFade>
           <ul className="mt-10 flex flex-wrap gap-4 lg:gap-8">
             {area.studies.map((name) => (
-              <li key={name} className="flex min-h-[60px] items-center gap-3 rounded-card bg-surface px-6 text-lg font-medium text-title">
+              <li key={name} className="flex min-h-[60px] items-center gap-3 rounded-card bg-surface px-6 text-lg font-medium text-title lg:text-xl">
                 <Microscope size={24} strokeWidth={1.5} className="text-primary-700" aria-hidden />
                 {name}
               </li>
@@ -261,7 +261,7 @@ export default async function AreaPage(props: Props) {
             <BlurFade delay={0.1} className="space-y-4">
               {area.faqs.map((faq, index) => (
                 <details key={faq.question} open={index === 0} className="group rounded-card bg-surface open:bg-primary-50">
-                  <summary className="flex list-none items-center justify-between gap-4 rounded-card p-6 font-display text-lg font-medium text-title [&::-webkit-details-marker]:hidden">
+                  <summary className="flex list-none items-center justify-between gap-4 rounded-card p-6 font-display text-lg font-medium text-title lg:text-xl [&::-webkit-details-marker]:hidden">
                     {faq.question}
                     <Plus size={22} className="shrink-0 text-primary-700 group-open:hidden" aria-hidden />
                     <Minus size={22} className="hidden shrink-0 text-primary-700 group-open:block" aria-hidden />
