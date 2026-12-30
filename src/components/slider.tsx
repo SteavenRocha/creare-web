@@ -5,8 +5,21 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { BlurFade } from "./blur-fade";
 import { cx } from "./ui";
 
-/** Carrusel con desplazamiento nativo: también funciona con el dedo y el teclado. */
-export function Slider({ heading, label, children }: { heading: ReactNode; label: string; children: ReactNode }) {
+/**
+ * Carrusel con desplazamiento nativo: también funciona con el dedo y el teclado.
+ * Con `wide`, las tarjetas pasan de borde a borde de la pantalla; debe ir fuera de Section.
+ */
+export function Slider({
+  heading,
+  label,
+  wide,
+  children,
+}: {
+  heading: ReactNode;
+  label: string;
+  wide?: boolean;
+  children: ReactNode;
+}) {
   const track = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -48,7 +61,7 @@ export function Slider({ heading, label, children }: { heading: ReactNode; label
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-6">
+      <div className={cx("flex flex-wrap items-end justify-between gap-6", wide && "gutter")}>
         {heading}
         <BlurFade className={cx("flex gap-3 lg:gap-6", edges.start && edges.end && "hidden")}>
           {arrow(-1, edges.start, "Anterior", <ArrowLeft aria-hidden />)}
@@ -59,7 +72,10 @@ export function Slider({ heading, label, children }: { heading: ReactNode; label
         <ul
           ref={track}
           aria-label={label}
-          className="no-scrollbar -mx-5 mt-8 flex snap-x scroll-px-5 items-start gap-6 overflow-x-auto px-5 py-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mt-10"
+          className={cx(
+            "no-scrollbar mt-8 flex snap-x items-start gap-6 overflow-x-auto py-1 lg:mt-10",
+            wide ? "gutter" : "-mx-5 scroll-px-5 px-5 sm:-mx-6 sm:scroll-px-6 sm:px-6",
+          )}
         >
           {children}
         </ul>

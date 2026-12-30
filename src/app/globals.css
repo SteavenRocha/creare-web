@@ -97,6 +97,19 @@
   line-height: 1.4;
 }
 
+/*
+ * Para lo que ocupa todo el ancho de la pantalla: su contenido empieza donde empieza el de Section
+ * y, si se desplaza, cada elemento se detiene en ese mismo punto.
+ */
+@utility gutter {
+  --gutter: max(1.25rem, calc((100% - 1200px) / 2));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  @media (width >= 40rem) {
+    --gutter: max(1.5rem, calc((100% - 1200px) / 2));
+  }
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {

@@ -97,8 +97,9 @@ export function Partners({ partners }: { partners: Partner[] }) {
 export function Testimonials({ items }: { items: Testimonial[] }) {
   if (!items.length) return null;
   return (
-    <Section id="testimonios">
+    <section id="testimonios" className="py-14 lg:py-24">
       <Slider
+        wide
         label="Testimonios"
         heading={
           <Heading
@@ -131,11 +132,11 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         ))}
       </Slider>
       {isPreview && items.some((item) => !item.authorized) && (
-        <p className="mt-6 text-sm">
+        <p className="gutter mt-6 text-sm">
           Muestra del diseño. En la web publicada solo aparecerán testimonios reales y con autorización.
         </p>
       )}
-    </Section>
+    </section>
   );
 }
 
